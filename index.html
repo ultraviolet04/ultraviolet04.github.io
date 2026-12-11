@@ -74,17 +74,6 @@
   .hero-meta a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
   .hero-meta a:hover{color:var(--accent);border-color:var(--accent)}
 
-  /* ---------- metrics strip ---------- */
-  .metrics{
-    display:grid;grid-template-columns:repeat(4,1fr);
-    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  }
-  .metric{padding:30px 26px;border-right:1px solid var(--line)}
-  .metric:last-child{border-right:0}
-  .metric b{font-family:var(--serif);font-size:38px;font-weight:500;display:block;line-height:1;letter-spacing:-.02em}
-  .metric small{display:block;margin-top:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
-  .metric em{display:block;font-size:12px;color:var(--ink-soft);font-style:normal;margin-top:3px}
-
   /* ---------- sections ---------- */
   section{padding:76px 0;border-bottom:1px solid var(--line)}
   .sec-head{display:grid;grid-template-columns:190px 1fr;gap:40px;margin-bottom:44px}
@@ -125,9 +114,6 @@
     .hero{grid-template-columns:1fr;gap:32px;padding:44px 0 40px}
     .hero-photo{grid-column:1;grid-row:auto;max-width:280px}
     .hero-meta{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}
-    .metrics{grid-template-columns:repeat(2,1fr)}
-    .metric:nth-child(2){border-right:0}
-    .metric:nth-child(1),.metric:nth-child(2){border-bottom:1px solid var(--line)}
     .sec-head,.entry{grid-template-columns:1fr;gap:10px}
     .entry-side{display:flex;gap:10px;align-items:baseline;order:-1}
     .addl{grid-template-columns:1fr;gap:24px}
@@ -165,13 +151,6 @@
     <figure class="portrait hero-photo">
       <img src="assets/headshot.jpg" alt="Wanxin Zhu" width="825" height="1100">
     </figure>
-  </div>
-
-  <div class="metrics">
-    <div class="metric"><b>4.38</b><small>GPA / 5.00</small><em>Top 15% of class</em></div>
-    <div class="metric"><b>60+</b><small>Companies</small><em>13 industrial parks</em></div>
-    <div class="metric"><b>450</b><small>Survey responses</small><em>BCG simulation</em></div>
-    <div class="metric"><b>30%</b><small>Faster claims</small><em>Process redesign</em></div>
   </div>
 
   <section id="education">
