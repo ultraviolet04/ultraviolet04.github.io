@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wanxin Zhu — Editorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Inter:wght@300..700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF7F0;
+    --ink:#1F1B16;
+    --ink-soft:#5C544A;
+    --line:#DCD2C2;
+    --accent:#B4552D;
+    --serif:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);color:var(--ink);font-family:var(--sans);
+    font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 40px}
+
+  /* ---------- masthead ---------- */
+  header{padding:56px 0 0}
+  .topbar{
+    display:flex;justify-content:space-between;align-items:baseline;
+    border-bottom:1px solid var(--line);padding-bottom:16px;
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);
+  }
+  .topbar nav{display:flex;gap:26px}
+  .topbar a{color:inherit;text-decoration:none;transition:color .2s}
+  .topbar a:hover{color:var(--accent)}
+
+  .hero{display:grid;grid-template-columns:1.35fr .6fr .7fr;gap:40px;padding:64px 0 56px;align-items:end}
+  .hero-lead{align-self:end}
+  .hero-meta{align-self:end;margin-bottom:4px}
+  .portrait{align-self:end}
+
+  /* ---------- portrait ---------- */
+  .portrait{
+    position:relative;border-radius:2px;overflow:hidden;
+    box-shadow:0 24px 60px -30px rgba(31,27,22,.55);
+    background:#EFE7DA;
+  }
+  .portrait img{
+    display:block;width:100%;height:auto;
+    filter:grayscale(.18) contrast(1.02) saturate(1.02);
+    transition:filter .5s ease, transform .8s cubic-bezier(.2,.7,.3,1);
+  }
+  .portrait:hover img{filter:grayscale(0) contrast(1) saturate(1.06);transform:scale(1.015)}
+  .portrait::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    box-shadow:inset 0 0 0 1px rgba(31,27,22,.10);
+  }
+  .portrait figcaption{
+    font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--ink-soft);margin-top:12px;text-align:right;
+  }
+  .hero-photo{align-self:start}
+  h1{
+    font-family:var(--serif);font-weight:400;font-size:clamp(56px,9vw,124px);
+    line-height:.9;letter-spacing:-.035em;
+  }
+  h1 em{font-style:italic;color:var(--accent)}
+  .hero-sub{
+    margin-top:26px;font-size:17px;color:var(--ink-soft);max-width:44ch;line-height:1.6;
+  }
+  .hero-meta{font-size:13px;line-height:2.1;border-left:1px solid var(--line);padding-left:24px}  .hero-meta span{display:block;color:var(--ink-soft);font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+  .hero-meta a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+  .hero-meta a:hover{color:var(--accent);border-color:var(--accent)}
+
+  /* ---------- metrics strip ---------- */
+  .metrics{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .metric{padding:30px 26px;border-right:1px solid var(--line)}
+  .metric:last-child{border-right:0}
+  .metric b{font-family:var(--serif);font-size:38px;font-weight:500;display:block;line-height:1;letter-spacing:-.02em}
+  .metric small{display:block;margin-top:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+  .metric em{display:block;font-size:12px;color:var(--ink-soft);font-style:normal;margin-top:3px}
+
+  /* ---------- sections ---------- */
+  section{padding:76px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:grid;grid-template-columns:190px 1fr;gap:40px;margin-bottom:44px}
+  .sec-num{font-family:var(--serif);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+  .sec-title{font-family:var(--serif);font-size:clamp(30px,4vw,44px);font-weight:400;line-height:1.1;letter-spacing:-.02em}
+
+  /* ---------- entries ---------- */
+  .entry{display:grid;grid-template-columns:190px 1fr;gap:40px;padding:30px 0;border-top:1px solid var(--line)}
+  .entry:first-of-type{border-top:0;padding-top:0}
+  .entry-side{font-size:12px;color:var(--ink-soft);letter-spacing:.06em;padding-top:4px}
+  .entry-side .date{display:block;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:4px}
+  .entry-main h3{font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:-.01em;line-height:1.3}
+  .entry-main h3 span{color:var(--accent)}
+  .role{font-size:14px;color:var(--ink-soft);margin-top:4px;margin-bottom:14px}
+  .entry-main ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .entry-main li{position:relative;padding-left:18px;font-size:15px;color:#332E27;line-height:1.68}
+  .entry-main li::before{content:"";position:absolute;left:0;top:.68em;width:6px;height:1px;background:var(--accent)}
+  .pub{
+    margin-top:12px;padding:14px 16px;background:#F4EDE2;border-left:2px solid var(--accent);
+    font-size:13.5px;color:var(--ink-soft);line-height:1.6;
+  }
+  .pub strong{color:var(--ink);font-weight:600}
+
+  /* ---------- additional ---------- */
+  .addl{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+  .addl h4{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+  .addl p{font-size:15px;line-height:1.7}
+
+  footer{padding:44px 0 56px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-soft)}
+  footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+
+  @media(max-width:1080px){
+    .hero{grid-template-columns:1fr .7fr;gap:32px}
+    .hero-photo{grid-column:2;grid-row:1 / span 2}
+  }
+  @media(max-width:860px){
+    .wrap{padding:0 22px}
+    .hero{grid-template-columns:1fr;gap:32px;padding:44px 0 40px}
+    .hero-photo{grid-column:1;grid-row:auto;max-width:280px}
+    .hero-meta{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}
+    .metrics{grid-template-columns:repeat(2,1fr)}
+    .metric:nth-child(2){border-right:0}
+    .metric:nth-child(1),.metric:nth-child(2){border-bottom:1px solid var(--line)}
+    .sec-head,.entry{grid-template-columns:1fr;gap:10px}
+    .entry-side{display:flex;gap:10px;align-items:baseline;order:-1}
+    .addl{grid-template-columns:1fr;gap:24px}
+    .topbar nav{display:none}
+    section{padding:52px 0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="topbar">
+      <span>Curriculum Vitae — 2026</span>
+      <nav>
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#campus">Campus</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-lead">
+      <h1>Wanxin<br><em>Zhu</em></h1>
+      <p class="hero-sub">MSc Marketing candidate at The University of Hong Kong, with an Economics background and hands-on experience across investment banking, institutional finance and consulting.</p>
+    </div>
+    <div class="hero-meta">
+      <span>Get in touch</span>
+      <a href="mailto:zwxxx2026@163.com">zwxxx2026@163.com</a>
+      <div>(+86) 189-5297-7706</div>
+      <span style="margin-top:18px">Based in</span>
+      <div>Hong Kong · Nanjing</div>
+    </div>
+    <figure class="portrait hero-photo">
+      <img src="assets/headshot.jpg" alt="Wanxin Zhu" width="825" height="1100">
+    </figure>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><b>4.38</b><small>GPA / 5.00</small><em>Top 15% of class</em></div>
+    <div class="metric"><b>60+</b><small>Companies</small><em>13 industrial parks</em></div>
+    <div class="metric"><b>450</b><small>Survey responses</small><em>BCG simulation</em></div>
+    <div class="metric"><b>30%</b><small>Faster claims</small><em>Process redesign</em></div>
+  </div>
+
+  <section id="education">
+    <div class="sec-head">
+      <div class="sec-num">01 — Education</div>
+      <h2 class="sec-title">Academic<br>background</h2>
+    </div>
+    <div class="entry">
+      <div class="entry-side">Hong Kong<span class="date">2026.09 – 2027.07</span></div>
+      <div class="entry-main">
+        <h3>The University of Hong Kong</h3>
+        <div class="role">Master of Science in Marketing</div>
+        <ul><li>Core Courses: Digital Marketing, Marketing Management, Consumer Insights, Applied Marketing Research &amp; Metrics, Marketing Strategy Simulation</li></ul>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="entry-side">Nanjing<span class="date">2022.09 – 2026.07</span></div>
+      <div class="entry-main">
+        <h3>Nanjing University</h3>
+        <div class="role">Bachelor of Economics in Insurance · <span>GPA 4.38/5.00, Top 15%</span></div>
+        <div class="pub"><strong>Publication</strong> — First author of “The Impact of Digital Transformation on Stock Market Volatility: Based on Information Asymmetry Theory”, published in <em>Finance &amp; Economics</em>.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head">
+      <div class="sec-num">02 — Experience</div>
+      <h2 class="sec-title">Where I've<br>worked</h2>
+    </div>
+    <div class="entry">
+      <div class="entry-side">Shanghai<span class="date">2025.06 – 2025.07</span></div>
+      <div class="entry-main">
+        <h3>CSC Financial Co., Ltd.</h3>
+        <div class="role">Investment Banking Intern</div>
+        <ul>
+          <li>Researched the pulsed field ablation (PFA) market: compared PFA with traditional methods, reviewed clinical papers and regulations, and identified key risks in technology iteration, approval, and competition. Built three comparison tables (technology, product progress, market size).</li>
+          <li>Researched registration rules for Class III medical devices: reviewed NMPA regulations, mapped the registration process, and tracked PFA product pipelines of 30+ domestic and overseas listed companies.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="entry-side">Nanjing<span class="date">2024.07 – 2024.08</span></div>
+      <div class="entry-main">
+        <h3>ICBC Nanjing Hanfu Sub-branch</h3>
+        <div class="role">Institutional Finance Intern</div>
+        <ul>
+          <li>Contributed to a special analysis of the electricity market: studied power consumption by sector and installed capacity by source, including cross-regional transmission, and wrote a market report on Jiangsu thermal power to support loan risk review.</li>
+          <li>Assisted account managers serving high-net-worth clients: reviewed client profiles and existing assets, assessed risk tolerance and protection gaps, and helped draft allocation plans for medical and annuity insurance.</li>
+          <li>Co-planned e-CNY promotion events: helped residents download, register and use the app, bringing in 50+ new users. Collected user feedback to identify usage barriers and refine the promotion process.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="entry-side">Nanjing<span class="date">2024.01 – 2024.02</span></div>
+      <div class="entry-main">
+        <h3>Taiping General Insurance</h3>
+        <div class="role">Claims Service Intern</div>
+        <ul>
+          <li>Took part in a study on optimizing the auto insurance claims process, using behavioral economics to analyze customers’ claim decision biases and process risks. Helped design a simplified approval process for small claims; settlement time dropped by about 30% after the pilot.</li>
+          <li>Assisted with claims risk review: checked the completeness and authenticity of documents, calculated payouts and followed up payments. Helped process 50+ claims.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head">
+      <div class="sec-num">03 — Projects</div>
+      <h2 class="sec-title">Research &amp;<br>simulations</h2>
+    </div>
+    <div class="entry">
+      <div class="entry-side">Jiangsu · Zhejiang · Shanghai<span class="date">2024.06 – 2025.06</span></div>
+      <div class="entry-main">
+        <h3>Industrial Relocation</h3>
+        <div class="role">Project Lead, Eastern Region</div>
+        <ul>
+          <li>Led eastern-region research on domestic industrial relocation and optimal layout. Ran on-site interviews and surveys on relocation motivations, cost pressures and growth plans, covering 13 industrial parks and 60+ companies.</li>
+          <li>Consolidated research data from all regions and co-wrote the report. Independently wrote the chapters on relocation willingness and direction, and mapped three relocation paths (market-, cost-, technology-oriented).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="entry-side">Consulting simulation<span class="date">2026.09</span></div>
+      <div class="entry-main">
+        <h3>BCG Strategy Consulting Simulation</h3>
+        <div class="role">Project Member</div>
+        <ul>
+          <li>Conducted industry research and consumer trend analysis, benchmarked 3 peer companies’ financial performance, and evaluated how installment financing affects cash flow, profitability and operational risk.</li>
+          <li>Designed a 15-question customer survey and analyzed 450 responses — e.g. “79% of respondents would buy higher-end products through installments”. Took part in stakeholder and trade-off analysis.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="entry-side">Credit training<span class="date">2026.03</span></div>
+      <div class="entry-main">
+        <h3>Standard Chartered Credit Training</h3>
+        <div class="role">Project Member</div>
+        <ul>
+          <li>Worked as a credit analyst on the annual credit review of long-term client Green Solutions Manufacturing Ltd: built a credit analysis framework from two years of financial statements, calculated 20+ metrics and identified 5 key risks.</li>
+          <li>Wrote a bilingual credit assessment report, built a 7-page presentation and presented in English to credit officers.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="campus">
+    <div class="sec-head">
+      <div class="sec-num">04 — Campus</div>
+      <h2 class="sec-title">Beyond<br>the classroom</h2>
+    </div>
+    <div class="entry">
+      <div class="entry-side">Nanjing University<span class="date">2023.09 – 2024.06</span></div>
+      <div class="entry-main">
+        <h3>Business School Student Union</h3>
+        <div class="role">Director, Student Development Support Center</div>
+        <ul>
+          <li>Organized innovation and entrepreneurship project applications and case competitions (500+ students a year), and built a standardized review process to cut execution risk.</li>
+          <li>Coordinated autumn campus recruitment briefings: liaised with HR at 20+ companies, managed venues and identified risks in advance.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="additional">
+    <div class="sec-head">
+      <div class="sec-num">05 — Additional</div>
+      <h2 class="sec-title">Skills &amp;<br>interests</h2>
+    </div>
+    <div class="addl">
+      <div><h4>Languages</h4><p>Chinese (Mandarin, Grade 2A)<br>English (IELTS 6.5, CET-6)</p></div>
+      <div><h4>Computer skills</h4><p>Proficient in Python<br>Word · Excel · PowerPoint</p></div>
+      <div><h4>Interests</h4><p>Drum set · Guzheng<br>Swimming</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Wanxin Zhu</span>
+    <a href="mailto:zwxxx2026@163.com">zwxxx2026@163.com</a>
+  </footer>
+</div>
+</body>
+</html>
